@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Chat Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; height: 100vh; }
+    #auth, #chat { flex: 1; padding: 20px; }
+    #chat { border-left: 1px solid #ccc; display: none; flex-direction: column; }
+    .hidden { display: none; }
+    .messages { border: 1px solid #ccc; height: 70vh; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
+    .msg { margin-bottom: 8px; }
+    .msg span.user { font-weight: bold; }
+    .system { color: gray; font-style: italic; }
+    input, button { padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+    form { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div id="auth">
+    <h2>Secure Chat – Login / Register</h2>
+
+    <h3>Register</h3>
+    <form id="registerForm">
+      <input type="text" id="regUsername" placeholder="Username" required />
+      <input type="password" id="regPassword" placeholder="Password" required />
+      <button type="submit">Register</button>
+      <div id="regMsg"></div>
+    </form>
+
+    <h3>Login</h3>
+    <form id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Username" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <div id="loginMsg"></div>
+    </form>
+  </div>
+
+  <div id="chat">
+    <h2>Chat Room</h2>
+    <div class="messages" id="messages"></div>
+    <form id="messageForm">
+      <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <!-- Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- CryptoJS for AES encryption -->
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
